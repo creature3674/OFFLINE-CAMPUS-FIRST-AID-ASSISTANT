@@ -1,5 +1,6 @@
 # 🏥 Offline Campus First-Aid Assistant (GNIOT First Aid)
 
+[![Download APK](https://img.shields.io/badge/Download_APK-Google_Drive-brightgreen?logo=google-drive)](https://drive.google.com/file/d/11X5mE12Ee7v80v_BzW6E-9CtFw8XwhhV/view?usp=drive_link)
 [![Repository](https://img.shields.io/badge/GitHub-OFFLINE--CAMPUS--FIRST--AID--ASSISTANT-blue?logo=github)](https://github.com/creature3674/OFFLINE-CAMPUS-FIRST-AID-ASSISTANT)
 [![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024)-green?logo=android)](https://developer.android.com)
 [![Language](https://img.shields.io/badge/Language-Kotlin-purple?logo=kotlin)](https://kotlinlang.org)
@@ -9,18 +10,29 @@ An offline-first Android application developed for the **Greater Noida Institute
 
 **GNIOT First Aid** brings step-by-step emergency first-aid guidance, one-tap 112 SOS & campus ambulance calling, a real-time GPS SOS beacon, campus clinic appointment booking, an AI Doctor Assistant, and an AES-256-GCM encrypted Medical ID into one application—ensuring critical guidance stays accessible even in zero-signal campus zones.
 
+> 📲 **Direct App Download (Android APK):** [Download GNIOT First Aid APK from Google Drive](https://drive.google.com/file/d/11X5mE12Ee7v80v_BzW6E-9CtFw8XwhhV/view?usp=drive_link)
+
 ---
 
 ## 📋 Table of Contents
+- [Download & Try the App](#-download--try-the-app)
 - [Key Features](#-key-features)
 - [System Architecture](#-system-architecture)
 - [Data Storage & Tech Stack](#-data-storage--tech-stack)
 - [Security & Privacy](#-security--privacy)
 - [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
+- [Getting Started (Build from Source)](#-getting-started-build-from-source)
 - [Team Members & Contributions](#-team-members--contributions)
 - [Academic & Institutional Details](#-academic--institutional-details)
 - [Disclaimer](#-disclaimer)
+
+---
+
+## 📲 Download & Try the App
+
+- **Android APK Installer:** [Download via Google Drive](https://drive.google.com/file/d/11X5mE12Ee7v80v_BzW6E-9CtFw8XwhhV/view?usp=drive_link)
+- **Minimum Requirement:** Android 7.0 (API 24) or higher.
+- **Installation Note:** Enable *"Install from Unknown Sources"* on your Android device when prompted to install the prototype APK.
 
 ---
 
@@ -58,64 +70,30 @@ The application is organized into **four core tabs** (`Dashboard`, `First Aid`, 
 
 ## 🏗️ System Architecture
 
-The application implements a layered **MVVM + Repository** architecture:┌─────────────────────────────────────────────────────────┐
+The application implements a layered **MVVM + Repository** architecture:
+
+```text
+┌─────────────────────────────────────────────────────────┐
 │             UI Layer (Jetpack Compose & M3)             │
 ├─────────────────────────────────────────────────────────┤
 │         ViewModel (Screen State & User Actions)         │
 ├─────────────────────────────────────────────────────────┤
 │        Repository (Single Source of Truth Layer)        │
 └───┬─────────────────┬─────────────────┬─────────────┬───┘
-│                 │                 │             │
-▼                 ▼                 ▼             ▼
+    │                 │                 │             │
+    ▼                 ▼                 ▼             ▼
 ┌────────┐      ┌───────────┐     ┌───────────┐ ┌───────────┐
 │  Room  │      │ Firebase  │     │Gemini API │ │  Android  │
 │Database│      │Auth & DB  │     │(AI Triage)│ │ Services  │
 └────────┘      └───────────┘     └───────────┘ └───────────┘
-
-
----
-
-## 🛠️ Data Storage & Tech Stack
-
-### Technology Stack
-| Technology | Role in the Project |
-| :--- | :--- |
-| **Kotlin** | Primary programming language |
-| **Jetpack Compose & Material 3** | Declarative UI, Compose Navigation, and Light/Dark/High-Contrast themes |
-| **Room Database** | Local on-device storage for offline first-aid protocols, hospital directory, and health records |
-| **Firebase Authentication** | Sign-in with Google via Android Credential Manager |
-| **Cloud Firestore** | Cloud storage for appointments, medical profiles, encrypted health records, and live GPS SOS beacons |
-| **Android Keystore & `BiometricPrompt`** | Hardware-backed AES-256-GCM encryption and fingerprint/face unlock |
-| **Gemini API (`Gemini 3.5 Flash`)** | Language model powering the AI Doctor Assistant |
-| **Target Compatibility** | Android 7.0 (API 24) and above |
-
-### Storage Breakdown
-| Data Type | Storage Location | Purpose |
-| :--- | :--- | :--- |
-| **First-Aid Content** | Local Room Database | Offline life-saving protocols & nearby hospital directory |
-| **Health Records** | Cloud Firestore & Room | Personal medical details encrypted with AES-256-GCM |
-| **Medical Profile** | Cloud Firestore | Blood group, allergies, and medications for Medical ID |
-| **Appointments** | Cloud Firestore | Booking and tracking of campus clinic visits |
-| **Location Beacons** | Cloud Firestore | Real-time GPS coordinates shared during an active SOS |
-
----
-
-## 🔒 Security & Privacy
-
-- **AES-256-GCM Hardware Encryption:** Sensitive health records and Medical ID fields are encrypted using a hardware-backed key managed by the Android Keystore.
-- **Biometric & Break-Glass Access:** Locked records require fingerprint or facial authentication via `BiometricPrompt`, while emergency responder break-glass access is logged for accountability.
-- **GDPR Article 17 Compliance:** Users can permanently delete their stored health records on request (Right to Erasure).
-- **Secret Management:** API keys (`GEMINI_API_KEY`) are excluded from source control and configured via local build secrets.
-
----
-
-## 📂 Repository Structure
-
-```text
-OFFLINE-CAMPUS-FIRST-AID-ASSISTANT/
+🛠️ Data Storage & Tech StackTechnology StackTechnologyRole in the ProjectKotlinPrimary programming languageJetpack Compose & Material 3Declarative UI, Compose Navigation, and Light/Dark/High-Contrast themesRoom DatabaseLocal on-device storage for offline first-aid protocols, hospital directory, and health recordsFirebase AuthenticationSign-in with Google via Android Credential ManagerCloud FirestoreCloud storage for appointments, medical profiles, encrypted health records, and live GPS SOS beaconsAndroid Keystore & BiometricPromptHardware-backed AES-256-GCM encryption and fingerprint/face unlockGemini API (Gemini 3.5 Flash)Language model powering the AI Doctor AssistantTarget CompatibilityAndroid 7.0 (API 24) and aboveStorage BreakdownData TypeStorage LocationPurposeFirst-Aid ContentLocal Room DatabaseOffline life-saving protocols & nearby hospital directoryHealth RecordsCloud Firestore & RoomPersonal medical details encrypted with AES-256-GCMMedical ProfileCloud FirestoreBlood group, allergies, and medications for Medical IDAppointmentsCloud FirestoreBooking and tracking of campus clinic visitsLocation BeaconsCloud FirestoreReal-time GPS coordinates shared during an active SOS🔒 Security & PrivacyAES-256-GCM Hardware Encryption: Sensitive health records and Medical ID fields are encrypted using a hardware-backed key managed by the Android Keystore.Biometric & Break-Glass Access: Locked records require fingerprint or facial authentication via BiometricPrompt, while emergency responder break-glass access is logged for accountability.GDPR Article 17 Compliance: Users can permanently delete their stored health records on request (Right to Erasure).Secret Management: API keys (GEMINI_API_KEY) are excluded from source control and configured via local build secrets.📂 Repository StructurePlaintextOFFLINE-CAMPUS-FIRST-AID-ASSISTANT/
 ├── app/                          # Android application source code (Kotlin, Jetpack Compose, Room, Firebase)
 ├── docs/                         # Project documentation & deliverables
 │   └── Project_Report_GNIOT_First_Aid.pdf
 ├── gradle/                       # Gradle wrapper & dependency configurations
 ├── .gitignore                    # Excludes local.properties, API keys, and build artifacts
-└── README.md                     # Project overview, setup guide, and team credits
+└── README.md                     # Project overview, APK download link, setup guide, and team credits
+🚀 Getting Started (Build from Source)PrerequisitesAndroid Studio (Ladybug or newer recommended)JDK 17+Physical Android device or emulator running Android 7.0 (API 24) or higherA Firebase project configured with Google Sign-In & Cloud FirestoreA valid Gemini API KeyInstallation & SetupClone the repository:Bashgit clone [https://github.com/creature3674/OFFLINE-CAMPUS-FIRST-AID-ASSISTANT.git](https://github.com/creature3674/OFFLINE-CAMPUS-FIRST-AID-ASSISTANT.git)
+cd OFFLINE-CAMPUS-FIRST-AID-ASSISTANT
+Add Firebase Configuration:Download google-services.json from your Firebase Console and place it inside the app/ folder.Configure Gemini API Key:Open or create local.properties in the root directory and add your key (ensure local.properties is listed in .gitignore):PropertiesGEMINI_API_KEY=your_gemini_api_key_here
+Build and Run:Open the folder in Android Studio, sync Gradle, and deploy to an Android device (recommended to test real phone dialing, GPS telemetry, and biometric unlock).👥 Team Members & ContributionsDeveloped by B.Tech CSE (1st Year) — Section B2 students at GNIOT (Project Duration: 07-Sep-2026 to 21-Nov-2026):Team MemberRoll No.Student IDArea of WorkZaid622601968Lead Founder & AI Medical Lead — AI Doctor Assistant, Gemini triage, and cloud syncRahul Raj422601420Co-Founder & Emergency Systems Architect — SOS dispatch, campus architecture, and core navigationRoshni Kumari462601532Co-Founder & Clinical First-Aid Protocol Director — Step-by-step instructions and CPR/AED guidesPragati Singh362602001Co-Founder & Biometric Security Lead — Biometric security and AES-256-GCM encrypted Medical IDManish Raj292602332Co-Founder & GPS Telemetry & Ambulance Lead — Real-time GPS tracking and one-tap ambulance networkYash Kumar092601440Co-Founder & Campus Clinic & Pharmacy Lead — Campus clinic appointments, Blinkit medicine links, and QR distribution🎓 Academic & Institutional DetailsCourse: B.Tech in Computer Science and Engineering (1st Year, Batch 2026–2030)Subject: Innovation & Design Thinking Lab (AID 151)Project Guide: Ms. Vivekta Singh (Assistant Professor, CSE 1st Year)Dean of 1st Year: Dr. B.S. ChauhanInstitute: Greater Noida Institute of Technology (Engg. Institute), Plot No. 7, Knowledge Park-II, Greater Noida, Gautam Buddh Nagar, Uttar Pradesh – 201310University Affiliation: Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow⚠️ DisclaimerGNIOT First Aid is an academic prototype built for educational and campus emergency-preparedness support. It is not a medical diagnostic tool and cannot replace professional medical assessment or emergency services. The AI Doctor Assistant provides general triage guidance only and may produce incomplete information. In any critical emergency, immediately dial 112 or contact professional medical responders.
