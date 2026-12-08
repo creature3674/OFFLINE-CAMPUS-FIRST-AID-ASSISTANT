@@ -3,6 +3,7 @@ package com.gniot.firstaid
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -12,12 +13,31 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+
+fun dialNumber(context: android.content.Context, phoneNumber: String) {
+    val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneNumber"))
+    try {
+        context.startActivity(intent)
+    } catch (error: android.content.ActivityNotFoundException) {
+        Toast.makeText(context, "No phone dialer app is available.", Toast.LENGTH_LONG).show()
+    }
+}
+
+fun openLink(context: android.content.Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    try {
+        context.startActivity(intent)
+    } catch (error: android.content.ActivityNotFoundException) {
+        Toast.makeText(context, "No app is available to open this link.", Toast.LENGTH_LONG).show()
+    }
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,7 +53,7 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GniotFirstAidApp() {
-    var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     val context = LocalContext.current
     val tabs = listOf("Dashboard", "First Aid", "Campus Clinic", "Medical ID")
 
@@ -49,8 +69,7 @@ fun GniotFirstAidApp() {
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = {
-                    val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:112"))
-                    context.startActivity(intent)
+                    dialNumber(context, "112")
                 },
                 containerColor = Color(0xFFD32F2F),
                 contentColor = Color.White
@@ -84,11 +103,23 @@ fun GniotFirstAidApp() {
         }
     ) { paddingValues ->
         Box(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
-            when (selectedTab) {
-                0 -> DashboardScreen()
-                1 -> FirstAidScreen()
-                2 -> CampusClinicScreen()
-                3 -> MedicalIdScreen()
+            Column(modifier = Modifier.fillMaxSize()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.secondaryContainer
+                ) {
+                    Text(
+                        text = "Offline-ready emergency guidance",
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+                when (selectedTab) {
+                    0 -> DashboardScreen()
+                    1 -> FirstAidScreen()
+                    2 -> CampusClinicScreen()
+                    3 -> MedicalIdScreen()
+                }
             }
         }
     }
@@ -113,7 +144,7 @@ fun DashboardScreen() {
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {
-                    context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:+911202328215")))
+                    dialNumber(context, "+911202328215")
                 },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB71C1C))
@@ -136,7 +167,7 @@ fun DashboardScreen() {
                         Text("$location • Ambulance: $phone", style = MaterialTheme.typography.bodySmall)
                     }
                     IconButton(onClick = {
-                        context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone")))
+                        dialNumber(context, phone)
                     }) {
                         Icon(Icons.Default.Call, contentDescription = "Call $name", tint = Color(0xFFD32F2F))
                     }
@@ -148,7 +179,8 @@ fun DashboardScreen() {
 
 @Composable
 fun FirstAidScreen() {
-    val protocols = listOf(
+    val protocols = remember {
+        listOf(
         "Cardiac Arrest (CPR & AED)" to "Check responsiveness and breathing. Call 112. Start chest compressions at 100–120 BPM (depth 2 inches). Use AED as soon as available.",
         "Severe Bleeding Control" to "Apply firm, direct pressure with a clean cloth or sterile gauze. Elevate the injured limb if possible. Do not remove soaked dressings; add more layers.",
         "Choking (Heimlich Maneuver)" to "Give 5 back blows between shoulder blades followed by 5 abdominal thrusts above the navel until the airway clears.",
@@ -156,7 +188,8 @@ fun FirstAidScreen() {
         "Fractures & Sprains" to "Immobilize the injured area. Apply a cold pack wrapped in cloth to reduce swelling. Seek medical evaluation before moving.",
         "Heat Stroke & Dehydration" to "Move the person to a cool shaded area, loosen tight clothing, apply cool wet cloths, and provide sips of ORS if fully alert.",
         "Allergic Anaphylaxis" to "Call 112 immediately. Assist the person in using their prescribed epinephrine auto-injector and keep them lying flat with legs elevated."
-    )
+        )
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -180,10 +213,10 @@ fun FirstAidScreen() {
 @Composable
 fun CampusClinicScreen() {
     val context = LocalContext.current
-    var studentName by remember { mutableStateOf("") }
-    var rollNumber by remember { mutableStateOf("") }
-    var department by remember { mutableStateOf("General Medicine") }
-    var booked by remember { mutableStateOf(false) }
+    var studentName by rememberSaveable { mutableStateOf("") }
+    var rollNumber by rememberSaveable { mutableStateOf("") }
+    var department by rememberSaveable { mutableStateOf("General Medicine") }
+    var booked by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -209,7 +242,7 @@ fun CampusClinicScreen() {
         Text("Quick Medicine Delivery", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         OutlinedButton(
             onClick = {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://blinkit.com")))
+                openLink(context, "https://blinkit.com")
             },
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -220,7 +253,7 @@ fun CampusClinicScreen() {
 
 @Composable
 fun MedicalIdScreen() {
-    var unlocked by remember { mutableStateOf(false) }
+    var unlocked by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),

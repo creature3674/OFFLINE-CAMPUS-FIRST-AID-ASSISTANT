@@ -6,6 +6,14 @@
 [![Language](https://img.shields.io/badge/Language-Kotlin-purple?logo=kotlin)](https://kotlinlang.org)
 [![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%7C%20Material%203-teal)](https://developer.android.com/jetpack/compose)
 
+<p align="center">
+  <a href="https://github.com/creature3674/OFFLINE-CAMPUS-FIRST-AID-ASSISTANT">
+    <img src="docs/repository-qr.png" alt="QR code for the OFFLINE-CAMPUS-FIRST-AID-ASSISTANT repository" width="256">
+  </a>
+</p>
+
+<p align="center"><strong>Scan to open the GitHub repository</strong></p>
+
 An offline-first Android application developed for the **Greater Noida Institute of Technology (GNIOT)** campus as part of the **Innovation & Design Thinking Lab (AID 151)** curriculum (Session 2026–2027) under Dr. A.P.J. Abdul Kalam Technical University (AKTU).
 
 **GNIOT First Aid** brings step-by-step emergency first-aid guidance, one-tap 112 SOS & campus ambulance calling, a real-time GPS SOS beacon, campus clinic appointment booking, an AI Doctor Assistant, and an AES-256-GCM encrypted Medical ID into one application—ensuring critical guidance stays accessible even in zero-signal campus zones.
