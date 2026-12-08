@@ -35,6 +35,30 @@ An offline-first Android application developed for the **Greater Noida Institute
 - **Installation Note:** Enable *"Install from Unknown Sources"* on your Android device when prompted to install the prototype APK.
 
 ---
+## 🎓 Project & Submission Details
+
+| Field | Details |
+| :--- | :--- |
+| **Project Title** | Offline Campus First-Aid Assistant (`GNIOT First Aid`) |
+| **Lab / Subject Code** | Innovation & Design Thinking Lab (`AID 151`) |
+| **Department** | Department of Applied Sciences / CSE (1st Year) |
+| **Course & Section** | B.Tech — Computer Science & Engineering (`Section B2`, Batch 2026–2030) |
+| **Project Duration** | 07 September 2026 – 21 November 2026 (Report Date: 23 November 2026) |
+| **Under the Guidance of** | **Ms. Vivekta Singh** *(Assistant Professor, CSE 1st Year)* |
+| **Dean of 1st Year** | **Dr. B.S. Chauhan** |
+| **Institute Address** | Plot No. 7, Knowledge Park-II, Greater Noida, Gautam Buddh Nagar, Uttar Pradesh – 201310 |
+| **University Affiliation** | Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow (Approved by AICTE, Delhi) |
+
+### 👥 Submitted By (Group Members — Section B2)
+
+| S. No. | Student Name | Roll No. | Student ID | Section | Role & Key Contributions |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| 1 | **Zaid** | `62` | `2601968` | B2 | **Lead Founder & AI Medical Lead** — AI Doctor Assistant, Gemini triage, and cloud sync |
+| 2 | **Rahul Raj** | `42` | `2601420` | B2 | **Co-Founder & Emergency Systems Architect** — SOS dispatch, campus architecture, and core navigation |
+| 3 | **Roshni Kumari** | `46` | `2601532` | B2 | **Co-Founder & Clinical First-Aid Protocol Director** — Step-by-step instructions and CPR/AED guides |
+| 4 | **Pragati Singh** | `36` | `2602001` | B2 | **Co-Founder & Biometric Security Lead** — Biometric security and AES-256-GCM encrypted Medical ID |
+| 5 | **Manish Raj** | `29` | `2602332` | B2 | **Co-Founder & GPS Telemetry & Ambulance Lead** — Real-time GPS tracking and one-tap ambulance network |
+| 6 | **Yash Kumar** | `09` | `2601440` | B2 | **Co-Founder & Campus Clinic & Pharmacy Lead** — Campus clinic appointments, Blinkit medicine links, and QR distribution |
 
 ## ✨ Key Features
 
